@@ -1,0 +1,133 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>ZenSpace | Premium Booking System</title>
+    <meta name="description" content="Book your premium studio space or consultation with a seamless, modern experience.">
+    <!-- Google Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;600;700&display=swap" rel="stylesheet">
+    <!-- CSS -->
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <div class="glass-bg"></div>
+    <div class="glow-orb" id="orb-1"></div>
+    <div class="glow-orb" id="orb-2"></div>
+
+    <main class="app-container">
+        <header class="app-header">
+            <h1 class="logo">Zen<span>Space</span></h1>
+            <p class="subtitle">Elevating your professional experience.</p>
+        </header>
+
+        <section class="booking-stages" id="booking-workflow">
+            <!-- Step 1: Service Selection -->
+            <div class="stage active" id="stage-services">
+                <h2 class="stage-title">Choose Service</h2>
+                <div class="service-grid">
+                    <div class="service-card" data-service="studio">
+                        <div class="icon-box">🎙️</div>
+                        <h3>Pro Studio</h3>
+                        <p>Fully equipped for audio/video production.</p>
+                        <span class="price">$50/hr</span>
+                    </div>
+                    <div class="service-card" data-service="meeting">
+                        <div class="icon-box">🤝</div>
+                        <h3>Meeting Hub</h3>
+                        <p>Creative space for brainstorming sessions.</p>
+                        <span class="price">$30/hr</span>
+                    </div>
+                    <div class="service-card" data-service="lounge">
+                        <div class="icon-box">🛋️</div>
+                        <h3>Vibe Lounge</h3>
+                        <p>Chill space for relaxed networking.</p>
+                        <span class="price">$20/hr</span>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Step 2: Date & Time Selection -->
+            <div class="stage" id="stage-datetime">
+                <button class="back-btn" id="to-services">← Back</button>
+                <h2 class="stage-title">Select Date & Time</h2>
+                <div class="selection-grid">
+                    <div class="calendar-panel">
+                        <div class="calendar-header">
+                            <button id="prev-month">❮</button>
+                            <h3 id="current-month-display">March 2026</h3>
+                            <button id="next-month">❯</button>
+                        </div>
+                        <div class="calendar-weekdays">
+                            <span>S</span><span>M</span><span>T</span><span>W</span><span>T</span><span>F</span><span>S</span>
+                        </div>
+                        <div class="calendar-days" id="calendar-days-grid">
+                            <!-- Days injected via JS -->
+                        </div>
+                    </div>
+                    <div class="times-panel">
+                        <h3>Available Slots</h3>
+                        <div class="time-slots" id="time-slots-grid">
+                            <!-- Slots injected via JS -->
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Step 3: Confirmation Form -->
+            <div class="stage" id="stage-contact">
+                <button class="back-btn" id="to-datetime">← Back</button>
+                <h2 class="stage-title">Finalize Booking</h2>
+                <form id="booking-form" class="glass-form">
+                    <div class="input-group">
+                        <label for="user-name">Full Name</label>
+                        <input type="text" id="user-name" placeholder="John Doe" required>
+                    </div>
+                    <div class="input-group">
+                        <label for="user-email">Email Address</label>
+                        <input type="email" id="user-email" placeholder="john@example.com" required>
+                    </div>
+                    <div class="input-group">
+                        <label for="user-notes">Notes (Optional)</label>
+                        <textarea id="user-notes" rows="3" placeholder="Anything we should know?"></textarea>
+                    </div>
+                    <button type="submit" class="submit-btn">Confirm Booking</button>
+                </form>
+            </div>
+
+            <!-- Step 4: Success Message -->
+            <div class="stage" id="stage-success">
+                <div class="success-card">
+                    <div class="checkmark-circle">
+                        <div class="checkmark-stem"></div>
+                        <div class="checkmark-kick"></div>
+                    </div>
+                    <h2>Booking Confirmed!</h2>
+                    <p id="confirmation-summary">Your session at the Pro Studio is set for March 15th at 2:00 PM.</p>
+                    <button class="reset-btn" onclick="location.reload()">Book Another</button>
+                </div>
+            </div>
+        </section>
+
+        <footer class="app-footer">
+            <button id="view-my-bookings" class="minimal-btn">My Bookings</button>
+        </footer>
+    </main>
+
+    <!-- Modal for My Bookings -->
+    <div id="bookings-modal" class="modal">
+        <div class="modal-content glass">
+            <span class="close-modal">&times;</span>
+            <h2>My Bookings</h2>
+            <div id="bookings-list">
+                <!-- Bookings loaded from LocalStorage -->
+            </div>
+        </div>
+    </div>
+
+    <!-- JS -->
+    <script src="app.js"></script>
+</body>
+</html>
